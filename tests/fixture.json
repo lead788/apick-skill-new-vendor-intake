@@ -1,0 +1,63 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "사업자번호",
+  "sampleCsv": "사업자번호,이메일,전화\r\n123-45-67890,user@example.com,01012345678\r\n",
+  "sampleValues": [
+    "123-45-67890"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/biz_detail": {
+      "회사명": "주식회사 예시",
+      "사업자등록번호": "1234567890",
+      "사업자상태": "계속사업자",
+      "과세유형": "부가가치세 일반과세자",
+      "폐업일": "",
+      "대표명": "홍길동",
+      "설립일": "2017-06-07",
+      "업종": "정보통신업",
+      "도로명주소": "서울특별시 중구 세종대로 110",
+      "직원수": "12",
+      "cost": 60
+    },
+    "/rest/check_email_valid": {
+      "이메일": "user@example.com",
+      "유효성": true,
+      "도메인상태": "ok",
+      "일회용이메일여부": false,
+      "cost": 10
+    },
+    "/rest/check_phone_valid": {
+      "유효성": true,
+      "회선유형": "mobile",
+      "국가코드": "KR",
+      "cost": 40
+    }
+  },
+  "expect": {
+    "이메일 유효": "Y",
+    "회선": "mobile"
+  },
+  "expectedRows": [
+    {
+      "입력값": "123-45-67890",
+      "상호": "주식회사 예시",
+      "사업자 상태": "계속사업자",
+      "이메일 유효": "Y",
+      "일회용 메일": "N",
+      "전화 유효": "Y",
+      "회선": "mobile",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/biz_detail",
+    "/rest/check_email_valid",
+    "/rest/check_phone_valid"
+  ],
+  "expectedFirstParams": {
+    "biz_no": "1234567890"
+  }
+}
